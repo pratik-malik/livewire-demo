@@ -41,7 +41,7 @@
                     </tr>
                 @empty
                 <tr>
-                    <td colspan="4" class="px-6 py-4 text-center bg-white dark:bg-gray-800">
+                    <td colspan="5" class="px-6 py-4 text-center bg-white dark:bg-gray-800">
                         <div class="flex flex-col items-center justify-center space-y-2">
                             <svg width="64px" height="64px" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                                 <g id="SVGRepo_bgCarrier" stroke-width="0"></g>
