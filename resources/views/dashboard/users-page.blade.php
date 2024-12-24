@@ -4,12 +4,7 @@
             {{ __('Users') }}
         </h2>
     </x-slot>
-    <div class="py-2">
-        <div class="flex max-w-7xl mx-auto sm:px-6 lg:px-8 justify-end">
-            {{-- @livewire('product-create') --}}
-        </div>
-    </div>
-    <div class="pb-5">
+    <div class="mt-5 pb-5">
         <div class="max-w-7xl mx-auto sm:px-6 lg:px-8">
             <div class="bg-white dark:bg-gray-800 overflow-hidden shadow-xl sm:rounded-lg">
                 @livewire('user')

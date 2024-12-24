@@ -8,24 +8,15 @@ use Livewire\Component;
 
 class Product extends Component
 {
-    public $products;
-    public $currentPage = 1;
 
-    public function mount() {
-        $this->products = $this->getList()->items();
-    }
-
-    #[On('product-created')]
-    public function refreshList() {
-        $this->products = $this->getList()->items();
-    }
-
-    public function getList() {
-        return ProductModel::orderBy('id', 'desc')->paginate(5, ['*'], 'page', $this->currentPage);
-    }
+    protected $listeners = [
+        'new-role-created' => '$refresh'
+    ];
 
     public function render()
     {
-        return view('livewire.product');
+        return view('livewire.product', [
+            'products' => ProductModel::paginate(5)
+        ]);
     }
 }

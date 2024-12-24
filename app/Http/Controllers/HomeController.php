@@ -13,7 +13,10 @@ class HomeController extends Controller
     }
 
     public function userIndex() {
-        $productCount = User::count();
         return view('dashboard.users-page');
+    }
+
+    public function rolesIndex() {
+        return view('dashboard.roles-page');
     }
 }
