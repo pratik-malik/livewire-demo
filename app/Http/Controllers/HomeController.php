@@ -19,4 +19,8 @@ class HomeController extends Controller
     public function rolesIndex() {
         return view('dashboard.roles-page');
     }
+
+    public function permissionsIndex() {
+        return view('dashboard.permissions-page');
+    }
 }

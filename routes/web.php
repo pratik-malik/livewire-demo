@@ -19,4 +19,5 @@ Route::middleware([
     Route::get('/products', [HomeController::class, 'productIndex'])->name('productList');
     Route::get('/users', [HomeController::class, 'userIndex'])->name('userList');
     Route::get('/roles', [HomeController::class, 'rolesIndex'])->name('rolesList');
+    Route::get('/permissions', [HomeController::class, 'permissionsIndex'])->name('permissionsList');
 });

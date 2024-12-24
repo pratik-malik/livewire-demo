@@ -27,6 +27,11 @@
                     </x-nav-link>
                 </div>
                 <div class="hidden space-x-8 sm:-my-px sm:ms-10 sm:flex">
+                    <x-nav-link href="{{ route('permissionsList') }}" :active="request()->routeIs('permissionsList')">
+                        {{ __('Permissions') }}
+                    </x-nav-link>
+                </div>
+                <div class="hidden space-x-8 sm:-my-px sm:ms-10 sm:flex">
                     <x-nav-link href="{{ route('productList') }}" :active="request()->routeIs('productList')">
                         {{ __('Products') }}
                     </x-nav-link>

@@ -28,7 +28,7 @@
                                         </g>
                                     </svg>
                                     <h3 class="text-lg font-medium text-gray-600 dark:text-gray-400">No Roles Found</h3>
-                                    <p class="text-sm text-gray-500 dark:text-gray-400">Add new Roles to display them here.</p>
+                                    <p class="text-sm text-gray-500 dark:text-gray-400">Add new Role to display them here.</p>
                                     {{-- @livewire('product-create') --}}
                                 </div>
                             </td>
@@ -38,9 +38,7 @@
             </table>
         </div>
 
-        <div class="m-2">
-            {{ $roles->links('livewire::paginate') }}
-        </div>
+        {{ $roles->links('livewire::paginate') }}
 
     </div>
 

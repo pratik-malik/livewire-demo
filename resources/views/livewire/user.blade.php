@@ -53,8 +53,6 @@
         </table>
     </div>
 
-    <div class="m-2">
-        {{ $users->links('livewire::paginate') }}
-    </div>
+    {{ $users->links('livewire::paginate') }}
 
 </div>
