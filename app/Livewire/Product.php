@@ -24,12 +24,6 @@ class Product extends Component
         return ProductModel::orderBy('id', 'desc')->paginate(5, ['*'], 'page', $this->currentPage);
     }
 
-    public function goToPage($page)
-    {
-        $this->currentPage = $page;
-        $this->refreshList();
-    }
-
     public function render()
     {
         return view('livewire.product');

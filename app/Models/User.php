@@ -64,4 +64,9 @@ class User extends Authenticatable
             'password' => 'hashed',
         ];
     }
+
+    public function getIsTwoFactorEnabledAttribute()
+    {
+        return !empty($this->two_factor_secret);
+    }
 }

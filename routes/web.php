@@ -1,6 +1,6 @@
 <?php
 
-use App\Http\Controllers\ProductController;
+use App\Http\Controllers\HomeController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
@@ -16,5 +16,6 @@ Route::middleware([
         return view('dashboard');
     })->name('dashboard');
 
-    Route::get('/products', [ProductController::class, 'index'])->name('productList');
+    Route::get('/products', [HomeController::class, 'productIndex'])->name('productList');
+    Route::get('/users', [HomeController::class, 'userIndex'])->name('userList');
 });
