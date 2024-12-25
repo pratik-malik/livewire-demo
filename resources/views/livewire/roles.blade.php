@@ -22,7 +22,7 @@
                                 {{ $role->name }}
                             </th>
                             <td class="px-6 py-4">
-                                <livewire:assign-permission assign-permission :data="$role">
+                                <livewire:assign-permission :data="$role">
                             </td>
                             <td scope="row" class="px-6 py-4 font-medium text-gray-900 whitespace-nowrap dark:text-white">
                                 @livewire('delete-record-button', ['model' => get_class($role), 'recordId' => $role->id], key($role->id))
@@ -41,7 +41,6 @@
                                     </svg>
                                     <h3 class="text-lg font-medium text-gray-600 dark:text-gray-400">No Roles Found</h3>
                                     <p class="text-sm text-gray-500 dark:text-gray-400">Add new Role to display them here.</p>
-                                    {{-- @livewire('product-create') --}}
                                 </div>
                             </td>
                         </tr>

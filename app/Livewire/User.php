@@ -11,6 +11,10 @@ class User extends Component
 {
     use WithPagination, WithoutUrlPagination;
 
+    protected $listeners = [
+        'record-deleted' => '$refresh',
+    ];
+
     public $currentPage = 1;
 
     public function render()

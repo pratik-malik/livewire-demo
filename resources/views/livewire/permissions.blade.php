@@ -13,13 +13,13 @@
                     </tr>
                 </thead>
                 <tbody>
-                    @forelse ($permissions as $key => $role)
+                    @forelse ($permissions as $key => $permission)
                         <tr class="bg-white border-b dark:bg-gray-800 dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-600">
                             <th scope="row" class="px-6 py-4 font-medium text-gray-900 whitespace-nowrap dark:text-white">
-                                {{ $role->name }}
+                                {{ $permission->name }}
                             </th>
                             <td scope="row" class="px-6 py-4 font-medium text-gray-900 whitespace-nowrap dark:text-white">
-                                @livewire('delete-record-button', ['model' => get_class($role), 'recordId' => $role->id], key($role->id))
+                                @livewire('delete-record-button', ['model' => get_class($permission), 'recordId' => $permission->id], key($permission->id))
                             </td>
                         </tr>
                     @empty
