@@ -15,7 +15,7 @@ class PermissionCreate extends Component
     protected function rules()
     {
         return [
-            'name' => 'required|string|max:255',
+            'name' => 'required|string|max:255|unique:permissions,name',
         ];
     }
 

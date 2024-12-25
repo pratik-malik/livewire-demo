@@ -3,7 +3,6 @@
 namespace App\Livewire;
 
 use App\Models\Product as ProductModel;
-use Livewire\Attributes\On;
 use Livewire\Component;
 
 class Product extends Component

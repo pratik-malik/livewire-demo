@@ -9,7 +9,8 @@ class Permissions extends Component
 {
 
     protected $listeners = [
-        'new-permission-created' => '$refresh'
+        'new-permission-created' => '$refresh',
+        'record-deleted' => '$refresh',
     ];
     public function render()
     {

@@ -25,7 +25,7 @@
                 </div>
                 <!-- Flash Message -->
                 @if (session()->has('product-created'))
-                    <div class="p-4 m-4 text-sm text-green-800 rounded-lg bg-green-50 dark:bg-gray-800 dark:text-green-400" role="alert">
+                    <div x-data="{ show: true }" x-init="setTimeout(() => show = false, 3000)" x-show="show" x-transition class="p-4 m-4 text-sm text-green-800 rounded-lg bg-green-50 dark:bg-gray-800 dark:text-green-400" role="alert">
                         <span class="font-medium">{{ session('product-created') }}</span>
                     </div>
                 @endif
