@@ -25,8 +25,9 @@ class AssignRole extends Component
 
     public function save()
     {
-        $this->data->assignRole($this->selectedRole);
+        $this->data->syncRoles($this->selectedRole);
         Session::flash('role-assigned', 'Role updated!');
+        $this->dispatch('role-updated');
     }
 
     public function render()

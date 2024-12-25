@@ -13,6 +13,7 @@ class User extends Component
 
     protected $listeners = [
         'record-deleted' => '$refresh',
+        'role-updated' => '$refresh'
     ];
 
     public $currentPage = 1;
