@@ -16,8 +16,17 @@ Route::middleware([
         return view('dashboard');
     })->name('dashboard');
 
-    Route::get('/products', [HomeController::class, 'productIndex'])->name('productList');
-    Route::get('/users', [HomeController::class, 'userIndex'])->name('userList');
-    Route::get('/roles', [HomeController::class, 'rolesIndex'])->name('rolesList');
-    Route::get('/permissions', [HomeController::class, 'permissionsIndex'])->name('permissionsList');
+    Route::middleware('permission:product-module')->group(function () {
+        Route::get('/products', [HomeController::class, 'productIndex'])->name('productList');
+    });
+
+    Route::middleware('permission:user-module')->group(function () {
+        Route::get('/users', [HomeController::class, 'userIndex'])->name('userList');
+    });
+    Route::middleware('permission:roles-module')->group(function () {
+        Route::get('/roles', [HomeController::class, 'rolesIndex'])->name('rolesList');
+    });
+    Route::middleware('permission:permission-module')->group(function () {
+        Route::get('/permissions', [HomeController::class, 'permissionsIndex'])->name('permissionsList');
+    });
 });

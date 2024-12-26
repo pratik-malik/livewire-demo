@@ -13,13 +13,13 @@
                         Registered At
                     </th>
                     <th scope="col" class="px-6 py-3">
-                        Two Factor
-                    </th>
-                    <th scope="col" class="px-6 py-3">
-                        Remove
+                        Roles
                     </th>
                     <th scope="col" class="px-6 py-3">
                         Role
+                    </th>
+                    <th scope="col" class="px-6 py-3">
+                        Remove
                     </th>
                 </tr>
             </thead>
@@ -36,17 +36,13 @@
                             {{ $user->created_at }}
                         </td>
                         <td class="px-6 py-4">
-                            @if ($user->isTwoFactorEnabled)
-                                <span class="bg-green-100 text-green-800 text-xs font-medium me-2 px-2.5 py-0.5 rounded-full dark:bg-green-900 dark:text-green-300">Enabled</span>
-                            @else
-                                <span class="bg-red-100 text-red-800 text-xs font-medium me-2 px-2.5 py-0.5 rounded-full dark:bg-red-900 dark:text-red-300">Not Enabled</span>
-                            @endif
-                        </td>
-                        <td scope="row" class="px-6 py-4 font-medium text-gray-900 whitespace-nowrap dark:text-white">
-                            @livewire('delete-record-button', ['model' => get_class($user), 'recordId' => $user->id], key($user->id))
+                            {{ implode(',', $user->roles->pluck('name')->toArray()) }}
                         </td>
                         <td scope="row" class="px-6 py-4 font-medium text-gray-900 whitespace-nowrap dark:text-white">
                             @livewire('assign-role', ['data' => $user], key($user->id))
+                        </td>
+                        <td scope="row" class="px-6 py-4 font-medium text-gray-900 whitespace-nowrap dark:text-white">
+                            @livewire('delete-record-button', ['model' => get_class($user), 'recordId' => $user->id], key($user->id))
                         </td>
                     </tr>
                 @endforeach

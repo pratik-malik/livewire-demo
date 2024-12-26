@@ -16,26 +16,34 @@
                         {{ __('Dashboard') }}
                     </x-nav-link>
                 </div>
-                <div class="hidden space-x-8 sm:-my-px sm:ms-10 sm:flex">
-                    <x-nav-link href="{{ route('userList') }}" :active="request()->routeIs('userList')">
-                        {{ __('Users') }}
-                    </x-nav-link>
-                </div>
-                <div class="hidden space-x-8 sm:-my-px sm:ms-10 sm:flex">
-                    <x-nav-link href="{{ route('rolesList') }}" :active="request()->routeIs('rolesList')">
-                        {{ __('Roles') }}
-                    </x-nav-link>
-                </div>
-                <div class="hidden space-x-8 sm:-my-px sm:ms-10 sm:flex">
-                    <x-nav-link href="{{ route('permissionsList') }}" :active="request()->routeIs('permissionsList')">
-                        {{ __('Permissions') }}
-                    </x-nav-link>
-                </div>
-                <div class="hidden space-x-8 sm:-my-px sm:ms-10 sm:flex">
-                    <x-nav-link href="{{ route('productList') }}" :active="request()->routeIs('productList')">
-                        {{ __('Products') }}
-                    </x-nav-link>
-                </div>
+                @can('user-module')
+                    <div class="hidden space-x-8 sm:-my-px sm:ms-10 sm:flex">
+                        <x-nav-link href="{{ route('userList') }}" :active="request()->routeIs('userList')">
+                            {{ __('Users') }}
+                        </x-nav-link>
+                    </div>
+                @endcan
+                @can('roles-module')
+                    <div class="hidden space-x-8 sm:-my-px sm:ms-10 sm:flex">
+                        <x-nav-link href="{{ route('rolesList') }}" :active="request()->routeIs('rolesList')">
+                            {{ __('Roles') }}
+                        </x-nav-link>
+                    </div>
+                @endcan
+                @can('permission-module')
+                    <div class="hidden space-x-8 sm:-my-px sm:ms-10 sm:flex">
+                        <x-nav-link href="{{ route('permissionsList') }}" :active="request()->routeIs('permissionsList')">
+                            {{ __('Permissions') }}
+                        </x-nav-link>
+                    </div>
+                @endcan
+                @can('product-module')
+                    <div class="hidden space-x-8 sm:-my-px sm:ms-10 sm:flex">
+                        <x-nav-link href="{{ route('productList') }}" :active="request()->routeIs('productList')">
+                            {{ __('Products') }}
+                        </x-nav-link>
+                    </div>
+                @endcan
             </div>
 
             <div class="hidden sm:flex sm:items-center sm:ms-6">

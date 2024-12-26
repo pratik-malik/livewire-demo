@@ -2,6 +2,7 @@
 
 namespace App\Livewire;
 
+use App\Models\Category;
 use App\Models\Product;
 use App\Models\ProductImage;
 use Illuminate\Support\Facades\Auth;
@@ -18,6 +19,9 @@ class ProductCreate extends Component
     public $price;
     public $stock;
     public $cover;
+    public $category;
+    public $status;
+    public $categories;
 
     protected function rules()
     {
@@ -25,6 +29,8 @@ class ProductCreate extends Component
             'title' => 'required|string|max:255',
             'price' => 'required|numeric|min:0',
             'stock' => 'required|integer|min:0',
+            'cover' => 'required',
+            'category' => 'required'
         ];
     }
 
@@ -36,11 +42,12 @@ class ProductCreate extends Component
             'title' => $this->title,
             'price' => $this->price,
             'stock' => $this->stock,
-            'category_id' => "4",
+            'category_id' => $this->category,
+            'status' => $this->status
         ]);
         if ($this->cover) {
             $path = $this->cover->store('photos', 'public');
-            $image = ProductImage::create([
+            ProductImage::create([
                 'product_id' => $product->id,
                 'title' => $path
             ]);
@@ -51,13 +58,14 @@ class ProductCreate extends Component
 
     public function resetForm()
     {
-        $this->reset(['title', 'price', 'stock']);
+        $this->reset(['title', 'price', 'stock', 'cover']);
         $this->resetValidation();
     }
 
     public function mount()
     {
         $this->count = Product::count();
+        $this->categories = Category::all();
     }
 
     public function render()
