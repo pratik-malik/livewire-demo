@@ -21,6 +21,7 @@ class ProductCreate extends Component
     public $cover;
     public $category;
     public $status;
+    public $description;
     public $categories;
 
     protected function rules()
@@ -30,7 +31,8 @@ class ProductCreate extends Component
             'price' => 'required|numeric|min:0',
             'stock' => 'required|integer|min:0',
             'cover' => 'required',
-            'category' => 'required'
+            'category' => 'required',
+            'description' => 'required'
         ];
     }
 
@@ -43,7 +45,8 @@ class ProductCreate extends Component
             'price' => $this->price,
             'stock' => $this->stock,
             'category_id' => $this->category,
-            'status' => $this->status
+            'status' => $this->status,
+            'description' => $this->description
         ]);
         if ($this->cover) {
             $path = $this->cover->store('photos', 'public');

@@ -18,7 +18,8 @@ class Product extends Model
         'price',
         'stock',
         'status',
-        'category_id'
+        'category_id',
+        'description',
     ];
 
     public function getCoverPhotoAttribute()

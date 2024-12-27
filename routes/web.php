@@ -1,11 +1,13 @@
 <?php
 
 use App\Http\Controllers\HomeController;
+use App\Livewire\ProductDetail;
+use App\Livewire\ProductList;
 use Illuminate\Support\Facades\Route;
 
-Route::get('/', function () {
-    return view('welcome');
-})->name('home');
+Route::get('/', ProductList::class)->name('home');
+
+Route::get('/detail/{product}', ProductDetail::class)->name('detail');
 
 Route::middleware([
     'auth:sanctum',

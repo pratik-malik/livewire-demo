@@ -3,6 +3,7 @@
 namespace App\Livewire;
 
 use App\Models\Product;
+use Illuminate\Support\Facades\Auth;
 use Livewire\Attributes\On;
 use Livewire\Component;
 
@@ -34,6 +35,8 @@ class ProductList extends Component
 
     public function render()
     {
-        return view('livewire.product-list');
+        return view('livewire.product-list', [
+            'favourites' => Auth::user()?->favouritePost?->pluck('product_id')->toArray()
+        ]);
     }
 }
