@@ -15,8 +15,9 @@ class FavouritiseProduct extends Component
     public function mount($productId)
     {
         $this->productId = $productId;
-        $this->favourites = Auth::user()->favouritePost->pluck('product_id')->toArray();
-        $this->isFavourite = in_array($this->productId, $this->favourites);
+        $this->favourites = Auth::user()?->favouritePost->pluck('product_id')->toArray();
+        if(!empty($favourites))
+            $this->isFavourite = in_array($this->productId, $this->favourites);
     }
 
     public function addToFavourite()
