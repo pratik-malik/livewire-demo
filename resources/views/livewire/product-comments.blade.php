@@ -1,6 +1,36 @@
 <div>
+    <!-- Comments List -->
+    <div class="space-y-4 mt-6 p-4">
+        @forelse ($comments as $comment)
+            <div x-data="{ expanded: false }" class="bg-gray-100 dark:bg-gray-800 p-4 rounded shadow">
+                <p class="text-lg font-semibold">{{ $comment->user->name ?? 'Anonymous' }}</p>
+
+                <p class="text-justify">
+                    <span x-show="!expanded">
+                        {{ Str::limit($comment->comment, 100, '...') }}
+                    </span>
+                    <span x-show="expanded">
+                        {{ $comment->comment }}
+                    </span>
+                </p>
+
+                <button class="text-xs text-blue-600 hover:underline focus:outline-none mt-2" x-on:click="expanded = !expanded">
+                    <span x-show="!expanded">Show More</span>
+                    <span x-show="expanded">Show Less</span>
+                </button>
+
+                <p class="text-sm text-gray-500 dark:text-gray-400 mt-2">
+                    {{ $comment->created_at->format('F j, Y \a\t g:i A') }}
+                </p>
+            </div>
+        @empty
+            <div class="text-center">
+                <p>No comments yet</p>
+            </div>
+        @endforelse
+    </div>
     <!-- Comments Section -->
-    <section class="container mx-auto p-4 mt-6">
+    <section class="container mx-auto p-4">
         <h3 class="text-2xl font-bold mb-4">Comments</h3>
 
         <!-- Comment Form -->
@@ -13,20 +43,5 @@
             </div>
             <button type="submit" class="mt-2 bg-blue-500 text-white px-6 py-2 rounded shadow hover:bg-blue-600">Post Comment</button>
         </form>
-
-        <!-- Comments List -->
-        <div class="space-y-4">
-            @forelse ($comments as $comment)
-                <div class="bg-gray-100 dark:bg-gray-800 p-4 rounded shadow">
-                    <p class="font-semibold">{{ $comment->user->name ?? 'Anonymous' }}</p>
-                    <p>{{ $comment->comment }}</p>
-                    <p class="text-xs text-gray-500 dark:text-gray-400">{{ $comment->created_at->format('F j, Y \a\t g:i A') }}</p>
-                </div>
-            @empty
-                <div class="text-center">
-                    <p>No comments yet</p>
-                </div>
-            @endforelse
-        </div>
     </section>
 </div>

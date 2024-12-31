@@ -17,7 +17,7 @@
                 </h2>
                 @livewire('favouritise-product', ['productId' => $product->id], key($product->id))
             </div>
-            <p class="text-lg mb-4">
+            <p class="text-lg mb-4 text-justify">
                 {{ $product->description }}
             </p>
 
@@ -33,7 +33,7 @@
                 <div class="flex items-center justify-center sm:justify-end space-x-1">
                     @for ($i = 1; $i <= 5; $i++)
                         <svg wire:click="setRating({{ $i }})" wire:mouseover="$set('rating', {{ $i }})" wire:mouseout="$set('rating', {{ $this->product->total_rating }})" xmlns="http://www.w3.org/2000/svg" class="w-6 h-6 sm:w-8 sm:h-8 cursor-pointer
-                            @if ($i <= $rating) text-yellow-100 @else text-gray-400 dark:text-gray-600 @endif" fill="currentColor" viewBox="0 0 24 24">
+                            @if ($i <= $rating) text-blue-700 dark:text-yellow-100 @else text-gray-400 dark:text-gray-600 @endif" fill="currentColor" viewBox="0 0 24 24">
                             <path d="M12 .587l3.668 7.429 8.214 1.179-5.93 5.8 1.4 8.18L12 18.897l-7.352 3.878 1.4-8.18-5.93-5.8 8.214-1.179L12 .587z" />
                         </svg>
                     @endfor
