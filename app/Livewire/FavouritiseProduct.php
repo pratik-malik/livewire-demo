@@ -16,17 +16,22 @@ class FavouritiseProduct extends Component
     {
         $this->productId = $productId;
         $this->favourites = Auth::user()?->favouritePost->pluck('product_id')->toArray();
-        if(!empty($favourites))
+        if (!empty($favourites)) {
             $this->isFavourite = in_array($this->productId, $this->favourites);
+        }
     }
 
     public function addToFavourite()
     {
-        FavouriteProduct::updateOrCreate([
-            'user_id' => Auth::id(),
-            'product_id' => $this->productId
-        ]);
-        $this->toggleFavourite();
+        if (empty(Auth::user())) {
+            $this->dispatch('openLoginModal');
+        } else {
+            FavouriteProduct::updateOrCreate([
+                'user_id' => Auth::id(),
+                'product_id' => $this->productId
+            ]);
+            $this->toggleFavourite();
+        }
     }
 
     public function removeFromFavourite()

@@ -18,8 +18,9 @@
         <div class="space-y-4">
             @forelse ($comments as $comment)
                 <div class="bg-gray-100 dark:bg-gray-800 p-4 rounded shadow">
-                    <p class="font-semibold">{{ $comment->user->name }}</p>
+                    <p class="font-semibold">{{ $comment->user->name ?? 'Anonymous' }}</p>
                     <p>{{ $comment->comment }}</p>
+                    <p class="text-xs text-gray-500 dark:text-gray-400">{{ $comment->created_at->format('F j, Y \a\t g:i A') }}</p>
                 </div>
             @empty
                 <div class="text-center">

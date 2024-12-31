@@ -33,6 +33,11 @@ class Product extends Model
         return $this->hasOne(ProductImage::class);
     }
 
+    public function getTotalRatingAttribute()
+    {
+        return count($this->productRatings) > 0 ? round($this->productRatings->sum('rating') / $this->productRatings->count()) : 0;
+    }
+
     /**
      * Get all of the comments for the Product
      *
@@ -41,5 +46,15 @@ class Product extends Model
     public function comments(): HasMany
     {
         return $this->hasMany(ProductComment::class);
+    }
+
+    /**
+     * Get all of the productRatings for the Product
+     *
+     * @return \Illuminate\Database\Eloquent\Relations\HasMany
+     */
+    public function productRatings(): HasMany
+    {
+        return $this->hasMany(ProductRating::class);
     }
 }

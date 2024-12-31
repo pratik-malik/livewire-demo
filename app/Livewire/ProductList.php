@@ -30,7 +30,7 @@ class ProductList extends Component
         if($this->category != "ALL") {
             $query->where('category_id', $this->category);
         }
-        $this->products = $query->orderBy('id', 'desc')->get();
+        $this->products = $query->orderBy('id', 'asc')->get();
     }
 
     public function render()

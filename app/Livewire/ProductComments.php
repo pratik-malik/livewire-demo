@@ -22,7 +22,7 @@ class ProductComments extends Component
     {
         $this->validate();
         ProductComment::create([
-            'user_id' => Auth::id(),
+            'user_id' => Auth::id() ?? NULL,
             'product_id' => $this->product->id,
             'comment' => $this->comment
         ]);
