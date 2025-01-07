@@ -3,9 +3,20 @@
     <div class="space-y-4 mt-6 p-4">
         @forelse ($comments as $comment)
             <div x-data="{ expanded: false }" class="bg-gray-100 dark:bg-gray-800 p-4 rounded shadow">
-                <p class="text-lg font-semibold">{{ $comment->user->name ?? 'Anonymous' }}</p>
-
-                <p class="text-justify">
+                <div class="flex items-center">
+                    <div class="flex-shrink-0">
+                        <img class="w-8 h-8 rounded-full" src="{{ $comment->user->profile_photo_url }}" alt="Neil image">
+                    </div>
+                    <div class="flex-1 min-w-0 ms-4">
+                        <p class="text-sm font-medium text-gray-900 truncate dark:text-white">
+                            {{ $comment->user->name }}
+                        </p>
+                        <p class="text-sm text-gray-500 truncate dark:text-gray-400">
+                            {{ $comment->created_at->format('F j, Y \a\t g:i A') }}
+                        </p>
+                    </div>
+                </div>
+                <p class="text-justify ms-10 mt-2">
                     <span x-show="!expanded">
                         {{ Str::limit($comment->comment, 100, '...') }}
                     </span>
@@ -18,10 +29,6 @@
                     <span x-show="!expanded">Show More</span>
                     <span x-show="expanded">Show Less</span>
                 </button>
-
-                <p class="text-sm text-gray-500 dark:text-gray-400 mt-2">
-                    {{ $comment->created_at->format('F j, Y \a\t g:i A') }}
-                </p>
             </div>
         @empty
             <div class="text-center">

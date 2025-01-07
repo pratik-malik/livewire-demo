@@ -39,7 +39,7 @@
                 @endcan
                 @can('product-module')
                     <div class="hidden space-x-8 sm:-my-px sm:ms-10 sm:flex">
-                        <x-nav-link href="{{ route('productList') }}" :active="request()->routeIs('productList')">
+                        <x-nav-link href="{{ route('product.list') }}" :active="request()->routeIs('product.*')">
                             {{ __('Products') }}
                         </x-nav-link>
                     </div>
@@ -180,7 +180,22 @@
             </x-responsive-nav-link>
         </div>
         <div class="pt-2 pb-3 space-y-1">
-            <x-responsive-nav-link href="{{ route('productList') }}" :active="request()->routeIs('productList')">
+            <x-responsive-nav-link href="{{ route('userList') }}" :active="request()->routeIs('userList')">
+                {{ __('Users') }}
+            </x-responsive-nav-link>
+        </div>
+        <div class="pt-2 pb-3 space-y-1">
+            <x-responsive-nav-link href="{{ route('rolesList') }}" :active="request()->routeIs('rolesList')">
+                {{ __('Roles') }}
+            </x-responsive-nav-link>
+        </div>
+        <div class="pt-2 pb-3 space-y-1">
+            <x-responsive-nav-link href="{{ route('permissionsList') }}" :active="request()->routeIs('permissionsList')">
+                {{ __('Permissions') }}
+            </x-responsive-nav-link>
+        </div>
+        <div class="pt-2 pb-3 space-y-1">
+            <x-responsive-nav-link href="{{ route('product.list') }}" :active="request()->routeIs('products.*')">
                 {{ __('Products') }}
             </x-responsive-nav-link>
         </div>

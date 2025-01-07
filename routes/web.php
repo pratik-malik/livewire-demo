@@ -19,7 +19,8 @@ Route::middleware([
     })->name('dashboard');
 
     Route::middleware('permission:product-module')->group(function () {
-        Route::get('/products', [HomeController::class, 'productIndex'])->name('productList');
+        Route::get('/products', [HomeController::class, 'productIndex'])->name('product.list');
+        Route::get('/products/edit/{id}', [HomeController::class, 'productEdit'])->name('product.edit');
     });
 
     Route::middleware('permission:user-module')->group(function () {

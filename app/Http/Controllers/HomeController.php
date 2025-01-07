@@ -13,6 +13,10 @@ class HomeController extends Controller
         return view('dashboard.products-page', compact('productCount'));
     }
 
+    public function productEdit($id) {
+        return view('dashboard.product-edit', compact('id'));
+    }
+
     public function userIndex() {
         return view('dashboard.users-page');
     }
