@@ -2,6 +2,10 @@
 
 namespace App\Livewire;
 
+use App\Models\Cart;
+use App\Models\CartProduct;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
 use Livewire\Attributes\Lazy;
 use Livewire\Component;
 

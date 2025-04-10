@@ -1,12 +1,13 @@
 <?php
 
 use App\Http\Controllers\HomeController;
+use App\Livewire\Cart;
+use App\Livewire\Checkout;
 use App\Livewire\ProductDetail;
 use App\Livewire\ProductList;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', ProductList::class)->name('home');
-
 Route::get('/detail/{product}', ProductDetail::class)->name('detail');
 
 Route::middleware([
@@ -32,4 +33,6 @@ Route::middleware([
     Route::middleware('permission:permission-module')->group(function () {
         Route::get('/permissions', [HomeController::class, 'permissionsIndex'])->name('permissionsList');
     });
+    Route::get('/cart', Cart::class)->name('cart');
+    Route::get('/checkout', Checkout::class)->name('checkout');
 });

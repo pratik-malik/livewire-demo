@@ -1,6 +1,5 @@
 <div>
     <livewire:category-tabs :id="$category">
-
     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
         @forelse ($products as $product)
             <livewire:product-card :$product :$favourites :key="$product->id">

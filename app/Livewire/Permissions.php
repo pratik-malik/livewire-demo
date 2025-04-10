@@ -3,10 +3,13 @@
 namespace App\Livewire;
 
 use Livewire\Component;
+use Livewire\WithoutUrlPagination;
+use Livewire\WithPagination;
 use Spatie\Permission\Models\Permission;
 
 class Permissions extends Component
 {
+    use WithPagination, WithoutUrlPagination;
 
     protected $listeners = [
         'new-permission-created' => '$refresh',
