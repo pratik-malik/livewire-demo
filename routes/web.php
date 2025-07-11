@@ -7,7 +7,13 @@ use App\Livewire\ProductDetail;
 use App\Livewire\ProductList;
 use Illuminate\Support\Facades\Route;
 
-Route::get('/', ProductList::class)->name('home');
+Route::get('/', function() {
+    return view('home.welcome');
+})->name('home');
+Route::get('/payment-success', function() {
+    return view('home.payment_success');
+})->name('home');
+Route::get('/product-list', ProductList::class)->name('home-products');
 Route::get('/detail/{product}', ProductDetail::class)->name('detail');
 
 Route::middleware([

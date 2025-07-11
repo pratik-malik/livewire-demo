@@ -24,6 +24,8 @@ class Cart extends Component
     public function mount()
     {
         $this->cart = ModelsCart::where('user_id', Auth::id())->first();
+        $this->cartItems = $this->cart?->cartProducts ?? collect();
+        $this->calculatetPrices();
     }
 
     protected function rules()
@@ -50,39 +52,40 @@ class Cart extends Component
     {
         $this->cartItems = $this->cart->cartProducts;
         $this->calculatetPrices();
-
     }
 
     public function updateCart($type, $itemId)
     {
         $product = CartProduct::find($itemId);
+
         if ($product) {
             if ($type === 'increment') {
-                $product->quantity = DB::raw('quantity + 1');
-                $product->save();
+                $product->increment('quantity');
             } else {
                 if ($product->quantity > 1) {
-                    $product->quantity = DB::raw('quantity - 1');
-                    $product->save();
+                    $product->decrement('quantity');
                 } else {
                     $product->delete();
                 }
             }
         }
-        $this->refreshCartItems();
+
+        // Refresh only if cart exists
+        if ($this->cart->exists) {
+            $this->refreshCartItems();
+        }
     }
 
-    public function calculatetPrices() {
+    public function calculatetPrices()
+    {
         $this->deliveryCharge = 0 < $this->originalPrice && $this->originalPrice < 10000 ? 500 : 0;
         $this->originalPrice = $this->cart->cartPrice;
-        $this->taxedPrice = (($this->originalPrice  - $this->voucherAmount) * $this->tax)/100;
+        $this->taxedPrice = (($this->originalPrice  - $this->voucherAmount) * $this->tax) / 100;
         $this->total = $this->originalPrice + $this->taxedPrice + $this->deliveryCharge;
     }
 
     public function render()
     {
-        $this->calculatetPrices();
-        $this->cartItems = $this->cart->cartProducts;
         return view('livewire.cart');
     }
 }

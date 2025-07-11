@@ -57,4 +57,9 @@ class Product extends Model
     {
         return $this->hasMany(ProductRating::class);
     }
+
+    public function cartProduct(): HasOne
+    {
+        return $this->hasOne(CartProduct::class, 'product_id', 'id');
+    }
 }

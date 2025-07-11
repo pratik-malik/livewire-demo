@@ -14,10 +14,82 @@ class ProductCard extends Component
 {
     public $product;
     public $isFavourite;
+    public $quantityInCart = 0;
+    public $userCart;
+
+    public function mount($product, $favourites)
+    {
+        $this->product = $product;
+
+        if (!empty($favourites)) {
+            $this->isFavourite = in_array($product->id, $favourites);
+        }
+
+        $this->userCart = Cart::firstOrCreate([
+            'user_id' => Auth::id(),
+        ]);
+    }
 
     public function showDetail()
     {
         $this->redirectRoute('detail', ['product' => $this->product->id]);
+    }
+
+    public function checkCart()
+    {
+        if ($this->userCart) {
+            $this->quantityInCart = $this->userCart->cartProducts()
+                ->where('product_id', $this->product->id)
+                ->sum('quantity');
+        }
+    }
+
+    public function addToCart($productId)
+    {
+        $this->userCart = Cart::firstOrCreate([
+            'user_id' => Auth::id(),
+        ]);
+
+        CartProduct::updateOrCreate(
+            [
+                'cart_id' => $this->userCart->id,
+                'product_id' => $productId,
+            ],
+            [
+                'quantity' => DB::raw('quantity + 1'),
+            ]
+        );
+
+        $this->checkCart();
+    }
+
+    public function updateCart($type, $productId)
+    {
+        if (!$this->userCart) {
+            return;
+        }
+
+        $cartProduct = $this->userCart->cartProducts()
+            ->where('product_id', $productId)
+            ->first();
+
+        if (!$cartProduct) {
+            return;
+        }
+
+        if ($type === 'increment') {
+            $cartProduct->increment('quantity');
+        }
+
+        if ($type === 'decrement') {
+            if ($cartProduct->quantity > 1) {
+                $cartProduct->decrement('quantity');
+            } else {
+                $cartProduct->delete();
+            }
+        }
+
+        $this->checkCart();
     }
 
     public function placeholder()
@@ -35,24 +107,17 @@ class ProductCard extends Component
                 <div class="px-5 pb-5 animate-pulse">
                     <div class="mb-4 h-5 w-48 rounded-md bg-gray-200 dark:bg-gray-700"></div>
                     <div class="flex items-center justify-between">
-                    <div class="h-8 w-24 rounded-md bg-gray-200 dark:bg-gray-700"></div>
-                    <div class="h-8 w-24 rounded-md bg-gray-200 dark:bg-gray-700"></div>
+                        <div class="h-8 w-24 rounded-md bg-gray-200 dark:bg-gray-700"></div>
+                        <div class="h-8 w-24 rounded-md bg-gray-200 dark:bg-gray-700"></div>
                     </div>
                 </div>
             </div>
         HTML;
     }
 
-    public function mount($product, $favourites)
-    {
-        $this->product = $product;
-        if (!empty($favourites)) {
-            $this->isFavourite = in_array($product->id, $favourites);
-        }
-    }
-
     public function render()
     {
+        $this->checkCart();
         return view('livewire.product-card');
     }
 }
