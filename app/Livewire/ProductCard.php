@@ -25,9 +25,10 @@ class ProductCard extends Component
             $this->isFavourite = in_array($product->id, $favourites);
         }
 
-        if(Auth::user()){
+        if (Auth::user()) {
             $this->userCart = Cart::firstOrCreate([
                 'user_id' => Auth::id(),
+                'processed' => 0,
             ]);
         }
     }
@@ -50,6 +51,7 @@ class ProductCard extends Component
     {
         $this->userCart = Cart::firstOrCreate([
             'user_id' => Auth::id(),
+            'processed' => 0,
         ]);
 
         CartProduct::updateOrCreate(

@@ -25,7 +25,7 @@ class Checkout extends Component
         $user = Auth::user();
         $this->name = $user->name;
         $this->email = $user->email;
-        $this->cart = ModelsCart::where('user_id', $user->id)->first();
+        $this->cart = ModelsCart::where(['user_id'=> $user->id, 'processed' => 0])->first();
         $this->subtotal = $this->cart->cart_price;
         $this->tax = $this->subtotal * 0.18;
         $this->total = $this->subtotal + $this->storePickup + $this->tax;

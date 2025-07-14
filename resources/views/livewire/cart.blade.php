@@ -12,7 +12,7 @@
                             </svg>
                             <h2 class="text-2xl font-semibold text-gray-900 dark:text-white mb-2">Your cart is empty</h2>
                             <p class="text-gray-900 dark:text-white mb-8">Looks like you haven't added anything yet.</p>
-                            <a href="{{ route('checkout') }}" class="bg-blue-500 hover:bg-blue-700 text-white font-bold py-3 px-6 rounded-full transition duration-300">
+                            <a href="{{ route('home-products') }}" class="bg-blue-500 hover:bg-blue-700 text-white font-bold py-3 px-6 rounded-full transition duration-300">
                                 Go to Homepage
                             </a>
                         </div>
