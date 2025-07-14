@@ -25,9 +25,11 @@ class ProductCard extends Component
             $this->isFavourite = in_array($product->id, $favourites);
         }
 
-        $this->userCart = Cart::firstOrCreate([
-            'user_id' => Auth::id(),
-        ]);
+        if(Auth::user()){
+            $this->userCart = Cart::firstOrCreate([
+                'user_id' => Auth::id(),
+            ]);
+        }
     }
 
     public function showDetail()

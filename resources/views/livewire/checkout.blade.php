@@ -1,6 +1,6 @@
 <div>
     <section class="py-8 antialiased">
-        <form wire:submit="checkout" class="mx-auto max-w-screen-xl px-4 2xl:px-0">
+        <div class="mx-auto max-w-screen-xl px-4 2xl:px-0">
             <div class="mt-6 sm:mt-8 lg:flex lg:items-start lg:gap-12 xl:gap-16">
                 <div class="min-w-0 flex-1 space-y-8">
                     <div class="space-y-4">
@@ -58,14 +58,18 @@
 
                             <div>
                                 <label for="company_name" class="mb-2 block text-sm font-medium text-gray-900 dark:text-white"> Company name </label>
-                                <input type="text" id="company_name" class="block w-full rounded-lg border border-gray-300 bg-gray-50 p-2.5 text-sm text-gray-900 focus:border-primary-500 focus:ring-primary-500 dark:border-gray-600 dark:bg-gray-700 dark:text-white dark:placeholder:text-gray-400 dark:focus:border-primary-500 dark:focus:ring-primary-500" placeholder="Flowbite LLC" required />
+                                <input type="text" id="company_name" class="block w-full rounded-lg border border-gray-300 bg-gray-50 p-2.5 text-sm text-gray-900 focus:border-primary-500 focus:ring-primary-500 dark:border-gray-600 dark:bg-gray-700 dark:text-white dark:placeholder:text-gray-400 dark:focus:border-primary-500 dark:focus:ring-primary-500" placeholder="Flowbite LLC" />
                             </div>
 
-                            <div>
-                                <label for="vat_number" class="mb-2 block text-sm font-medium text-gray-900 dark:text-white"> VAT number </label>
-                                <input type="text" id="vat_number" class="block w-full rounded-lg border border-gray-300 bg-gray-50 p-2.5 text-sm text-gray-900 focus:border-primary-500 focus:ring-primary-500 dark:border-gray-600 dark:bg-gray-700 dark:text-white dark:placeholder:text-gray-400 dark:focus:border-primary-500 dark:focus:ring-primary-500" placeholder="DE42313253" required />
-                            </div>
                         </div>
+                        <div id="card-details" class="relative z-0 w-full mb-5 group transition-all duration-500 ease-in-out opacity-0 max-h-0 overflow-hidden">
+                            <div id="card-element" class="text-gray-900 dark:text-white rounded-lg border border-gray-300 bg-gray-50 p-2.5 text-sm focus:border-primary-500 focus:ring-primary-500 dark:border-gray-600 dark:bg-gray-700 dark:placeholder:text-gray-400 dark:focus:border-primary-500 dark:focus:ring-primary-500"></div>
+                            <div id="card-errors" class="text-red-600 text-sm mb-3"></div>
+                            <button id="confirm-payment" class="w-full bg-blue-600 text-white py-2 rounded hover:bg-blue-700">
+                                Confirm Payment ${{ number_format($total, 2) }}
+                            </button>
+                        </div>
+
                     </div>
                 </div>
 
@@ -109,42 +113,35 @@
 
                     <div class="space-y-3">
                         <button type="button" onclick="window.dispatchEvent(new CustomEvent('payment-form'))" class="flex w-full items-center justify-center rounded-lg bg-primary-700 px-5 py-2.5 text-sm font-medium text-white hover:bg-primary-800 focus:outline-none focus:ring-4 focus:ring-primary-300 dark:bg-primary-600 dark:hover:bg-primary-700 dark:focus:ring-primary-800">
-                            Proceed to Payment
+                            Initiate Payment
                         </button>
+                        <a href="{{ route('cart') }}" class="flex w-full items-center justify-center rounded-lg bg-primary-700 px-5 py-2.5 text-sm font-medium text-white hover:bg-primary-800 focus:outline-none focus:ring-4 focus:ring-primary-300 dark:bg-primary-600 dark:hover:bg-primary-700 dark:focus:ring-primary-800">
+                            Back to Cart
+                        </a>
                     </div>
                 </div>
             </div>
-        </form>
-    </section>
-
-    <!-- Stripe Card Modal -->
-    <div x-data="{ open: false }" x-show="open" @payment-form.window="open = true" class="fixed inset-0 z-50 flex items-center justify-center bg-black/50">
-        <div class="bg-white dark:bg-gray-800 p-6 rounded-lg w-full max-w-md shadow-lg">
-            <h2 class="text-lg font-semibold text-gray-900 dark:text-white mb-4">Enter Card Details</h2>
-
-            <div id="card-element" class="border p-3 rounded mb-3"></div>
-            <div id="card-errors" class="text-red-600 text-sm mb-3"></div>
-
-            <button id="confirm-payment" class="w-full bg-blue-600 text-white py-2 rounded hover:bg-blue-700">
-                Confirm Payment ${{ number_format($total, 2) }}
-            </button>
         </div>
-    </div>
+    </section>
     <script src="https://js.stripe.com/v3/"></script>
     <script>
         let stripe;
         let card;
-        console.log('clientSecret is:', @json($clientSecret));
         window.addEventListener('payment-form', async () => {
             const stripeKey = @json(config('services.stripe.public'));
             const clientSecret = @json($clientSecret);
+            const cardSection = document.getElementById('card-details');
 
             if (!stripe) {
+                cardSection.classList.remove('opacity-0', 'max-h-0');
+                cardSection.classList.add('opacity-100', 'max-h-[1000px]');
+
                 stripe = Stripe(stripeKey);
                 const elements = stripe.elements();
                 card = elements.create('card');
                 card.mount('#card-element');
             }
+
 
             // Confirm payment on button click
             const confirmBtn = document.getElementById('confirm-payment');
@@ -162,11 +159,23 @@
                 if (result.error) {
                     document.getElementById('card-errors').textContent = result.error.message;
                 } else if (result.paymentIntent.status === 'succeeded') {
-                    window.location.href = '/payment-success'; // or '/payment-success'
-                }
+                    const payload = {
+                        payment_intent_id: result.paymentIntent.id,
+                        amount: result.paymentIntent.amount,
+                        status: result.paymentIntent.status,
+                        email: @json($email),
+                    };
 
+                    axios.post('/create-order', payload)
+                        .then(response => {
+                            window.location.href = '/payment-success';
+                        })
+                        .catch(error => {
+                            console.error('Order creation failed:', error);
+                            alert('Something went wring!');
+                        });
+                }
             };
         });
     </script>
-
 </div>

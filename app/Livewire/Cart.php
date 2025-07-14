@@ -23,7 +23,7 @@ class Cart extends Component
 
     public function mount()
     {
-        $this->cart = ModelsCart::where('user_id', Auth::id())->first();
+        $this->cart = ModelsCart::where('user_id', Auth::id())->where('processed', 0)->first();
         $this->cartItems = $this->cart?->cartProducts ?? collect();
         $this->calculatetPrices();
     }

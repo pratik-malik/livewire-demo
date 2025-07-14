@@ -12,7 +12,7 @@ Route::get('/', function() {
 })->name('home');
 Route::get('/payment-success', function() {
     return view('home.payment_success');
-})->name('home');
+})->name('payment-success');
 Route::get('/product-list', ProductList::class)->name('home-products');
 Route::get('/detail/{product}', ProductDetail::class)->name('detail');
 
@@ -41,4 +41,5 @@ Route::middleware([
     });
     Route::get('/cart', Cart::class)->name('cart');
     Route::get('/checkout', Checkout::class)->name('checkout');
+    Route::post('/create-order', [HomeController::class, 'createOrder'])->name('processOrder');
 });

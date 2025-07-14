@@ -5,6 +5,7 @@ namespace App\Livewire;
 use App\Models\Cart as ModelsCart;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Http;
+use Illuminate\Support\Facades\Log;
 use Livewire\Attributes\On;
 use Livewire\Component;
 
@@ -47,27 +48,11 @@ class Checkout extends Component
 
         if ($response->successful()) {
             $this->clientSecret = $response->json('client_secret');
-            logger('Stripe client_secret created:', [$this->clientSecret]);
         } else {
             logger()->error('Stripe error', ['response' => $response->body()]);
             $this->addError('stripe', 'Payment setup failed.');
         }
     }
-
-
-    #[On('paymentSuccess')]
-    public function paymentSuccess($payload)
-    {
-        // You can validate/record transaction here
-        $this->cart->update([
-            'is_paid' => true,
-            'payment_intent_id' => $payload['paymentIntent']['id'],
-        ]);
-
-        session()->flash('success', 'Payment completed successfully.');
-        return redirect()->to('/thank-you');
-    }
-
 
     public function render()
     {
