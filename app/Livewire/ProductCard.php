@@ -44,6 +44,7 @@ class ProductCard extends Component
             $this->quantityInCart = $this->userCart->cartProducts()
                 ->where('product_id', $this->product->id)
                 ->sum('quantity');
+            $this->dispatch('cart-count-update');
         }
     }
 

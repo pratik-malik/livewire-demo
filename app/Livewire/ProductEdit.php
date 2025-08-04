@@ -4,6 +4,7 @@ namespace App\Livewire;
 
 use App\Models\Category;
 use App\Models\Product;
+use App\Models\ProductComment;
 use App\Models\ProductImage;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Session;
@@ -26,6 +27,7 @@ class ProductEdit extends Component
     public $description;
     public $categories;
     public $currentCover;
+    public $groupedComments;
 
     protected function rules()
     {
@@ -75,7 +77,10 @@ class ProductEdit extends Component
         $this->description = $this->product->description;
         $this->category = $this->product->category_id;
         $this->currentCover = $this->product->coverPhoto;
-        $this->status = $this->product->status;
+        $this->status = $this->product->status ? 1 : 0;
+        $this->groupedComments = $this->product->comments()
+            ->orderBy('created_at', 'desc')
+            ->get();
     }
 
     public function render()

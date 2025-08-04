@@ -27,4 +27,13 @@ class Cart extends Model
         return 0;
     }
 
+    public function getCartQuantityAttribute()
+    {
+        if ($this->cartProducts) {
+            return $this->cartProducts->sum(fn($item) => $item->quantity);
+        }
+
+        return 0;
+    }
+
 }

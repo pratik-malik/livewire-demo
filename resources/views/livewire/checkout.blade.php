@@ -172,7 +172,7 @@
                         })
                         .catch(error => {
                             console.error('Order creation failed:', error);
-                            alert('Something went wring!');
+                            alert('Something went wrong!');
                         });
                 }
             };

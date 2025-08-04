@@ -2,7 +2,7 @@
     <!-- Comments List -->
     <div class="space-y-4 mt-6 p-4">
         @forelse ($comments as $comment)
-            <div x-data="{ expanded: false }" class="bg-gray-100 dark:bg-gray-800 p-4 rounded shadow">
+            <div x-data="{ expanded: false }" class="bg-gray-100 dark:bg-gray-800 p-4 rounded-xl shadow">
                 <div class="flex items-center">
                     <div class="flex-shrink-0">
                         <img class="w-8 h-8 rounded-full" src="{{ $comment->user->profile_photo_url }}" alt="{{ $comment->user->name }}">

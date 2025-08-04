@@ -13,7 +13,7 @@
 }">
     <livewire:category-tabs :id="$category" />
 
-    <div class="mb-4 text-sm text-gray-600">
+    <div class="mb-4 text-sm text-gray-600 dark:text-gray-200">
         Showing {{ $products->count() }} of {{ $products->total() }} products
     </div>
 

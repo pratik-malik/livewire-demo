@@ -36,6 +36,11 @@ class Product extends Model
         return $this->hasOne(ProductImage::class);
     }
 
+    public function images(): HasMany
+    {
+        return $this->hasMany(ProductImage::class);
+    }
+
     public function getTotalRatingAttribute()
     {
         return count($this->productRatings) > 0 ? round($this->productRatings->sum('rating') / $this->productRatings->count()) : 0;

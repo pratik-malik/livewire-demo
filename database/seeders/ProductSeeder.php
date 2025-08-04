@@ -23,7 +23,7 @@ class ProductSeeder extends Seeder
 
         // Create 50 products
         Product::factory()
-            ->count(50)
+            ->count(60)
             ->create([
                 'user_id' => fn() => $managers->random()->id,
             ]);
