@@ -24,20 +24,27 @@ class AdminWithPermissionSeeder extends Seeder
             ]
         );
 
-        $adminRole = Role::firstOrCreate(
-            ['name' => 'admin', 'guard_name' => 'sanctum']
-        );
+        $adminRole = Role::firstOrCreate(['name' => 'admin', 'guard_name' => 'sanctum']);
 
         $permissions = ['product-module', 'product-create', 'user-module', 'roles-module', 'permission-module'];
+
         foreach ($permissions as $permission) {
             Permission::firstOrCreate([
                 'name' => $permission,
-                'guard_name' => 'sanctum'
+                'guard_name' => 'sanctum',
             ]);
         }
 
         $adminRole->syncPermissions(Permission::where('guard_name', 'sanctum')->get());
-
         $admin->assignRole($adminRole);
+
+        // Create manager role
+        $managerRole = Role::firstOrCreate(['name' => 'manager', 'guard_name' => 'sanctum']);
+
+        // Assign only selected permissions
+        $managerPermissions = ['product-module', 'product-create'];
+        $managerRole->syncPermissions(
+            Permission::whereIn('name', $managerPermissions)->where('guard_name', 'sanctum')->get()
+        );
     }
 }

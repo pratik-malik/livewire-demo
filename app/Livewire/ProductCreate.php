@@ -8,10 +8,11 @@ use App\Models\ProductImage;
 use Illuminate\Support\Facades\Auth;
 use Livewire\Component;
 use Livewire\WithFileUploads;
+use Spatie\LivewireFilepond\WithFilePond;
 
 class ProductCreate extends Component
 {
-    use WithFileUploads;
+    use WithFileUploads, WithFilePond;
 
     public $isModalOpen = false;
     public $count;
@@ -45,7 +46,7 @@ class ProductCreate extends Component
             'price' => $this->price,
             'stock' => $this->stock,
             'category_id' => $this->category,
-            'status' => $this->status,
+            'status' => $this->status ?? 0,
             'description' => $this->description
         ]);
         if ($this->cover) {

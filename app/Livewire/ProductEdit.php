@@ -10,10 +10,11 @@ use Illuminate\Support\Facades\Session;
 use Illuminate\Support\Facades\Storage;
 use Livewire\Component;
 use Livewire\WithFileUploads;
+use Spatie\LivewireFilepond\WithFilePond;
 
 class ProductEdit extends Component
 {
-    use WithFileUploads;
+    use WithFileUploads, WithFilePond;
 
     public $product;
     public $title;
@@ -33,10 +34,11 @@ class ProductEdit extends Component
             'price' => 'required|numeric|min:0',
             'stock' => 'required|integer|min:0',
             'category' => 'required',
-            'description' => 'required'
+            'description' => 'required',
+            'status' => 'nullable|boolean'
         ];
     }
-     
+
     public function save()
     {
         $this->validate();
@@ -46,6 +48,7 @@ class ProductEdit extends Component
         $product->stock = $this->stock;
         $product->category_id = $this->category;
         $product->description = $this->description;
+        $product->status = $this->status ? 1 : 0;
         $product->save();
 
         if ($this->cover) {
@@ -72,6 +75,7 @@ class ProductEdit extends Component
         $this->description = $this->product->description;
         $this->category = $this->product->category_id;
         $this->currentCover = $this->product->coverPhoto;
+        $this->status = $this->product->status;
     }
 
     public function render()

@@ -13,7 +13,8 @@
         "laravel/telescope": "^5.2",
         "laravel/tinker": "^2.9",
         "livewire/livewire": "^3.0",
-        "spatie/laravel-permission": "^6.10"
+        "spatie/laravel-permission": "^6.10",
+        "spatie/livewire-filepond": "^1.5"
     },
     "require-dev": {
         "fakerphp/faker": "^1.23",

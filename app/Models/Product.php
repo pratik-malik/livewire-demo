@@ -2,12 +2,15 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\HasOne;
 
 class Product extends Model
 {
+    use HasFactory;
+
     /**
      * The attributes that are mass assignable.
      *
@@ -25,7 +28,7 @@ class Product extends Model
 
     public function getCoverPhotoAttribute()
     {
-        return !empty($this->cover) ? asset('storage/' . $this->cover->title) : asset('storage/placeholder/600x400.png');
+        return !empty($this->cover) ? "https://picsum.photos/1280/720?random=" . $this->cover->title : asset('storage/placeholder/600x400.png');
     }
 
     public function cover(): HasOne

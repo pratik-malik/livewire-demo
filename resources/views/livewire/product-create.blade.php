@@ -84,7 +84,8 @@
 
                             <div class="mb-4">
                                 <label class="block mb-2 text-sm font-medium text-gray-900 dark:text-white" for="cover">Upload Cover Photo</label>
-                                <input wire:model="cover" class="block w-full text-sm text-gray-900 border border-gray-300 rounded-lg cursor-pointer bg-gray-50 dark:text-gray-400 focus:outline-none dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400" id="cover" type="file">
+                                {{-- <input wire:model="cover" class="block w-full text-sm text-gray-900 border border-gray-300 rounded-lg cursor-pointer bg-gray-50 dark:text-gray-400 focus:outline-none dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400" id="cover" type="file"> --}}
+                                <x-filepond::upload wire:model="cover" />
                                 <div>
                                     @error('cover')
                                         <span class="text-red-500 text-sm">{{ $message }}</span>
@@ -108,5 +109,6 @@
                 </div>
             </div>
         </div>
+        @filepondScripts
     @endcan
 </div>
