@@ -21,6 +21,7 @@ class AdminWithPermissionSeeder extends Seeder
             [
                 'name' => 'Admin User',
                 'password' => Hash::make('Admin@123'),
+                'email_verified_at' => now()
             ]
         );
 
