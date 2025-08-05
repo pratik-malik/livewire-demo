@@ -36,7 +36,7 @@
                             {{ $user->created_at }}
                         </td>
                         <td class="px-6 py-4">
-                            {{ implode(',', $user->roles->pluck('name')->toArray()) }}
+                            {{ $user->roles->pluck('name')->join(', ') }}
                         </td>
                         <td scope="row" class="px-6 py-4 font-medium text-gray-900 whitespace-nowrap dark:text-white">
                             @livewire('assign-role', ['data' => $user], key($user->id))

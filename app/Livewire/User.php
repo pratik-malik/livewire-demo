@@ -21,7 +21,7 @@ class User extends Component
     public function render()
     {
         return view('livewire.user', [
-            'users' => UserModel::paginate(5)
+            'users' => UserModel::with('roles')->paginate(5),
         ]);
     }
 }

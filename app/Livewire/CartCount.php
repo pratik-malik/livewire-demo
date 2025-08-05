@@ -12,12 +12,12 @@ class CartCount extends Component
 
     public function mount()
     {
-        $this->count = Auth::user()->cart->cart_quantity;
+        $this->count = Auth::user()->cart?->cart_quantity;
     }
 
     public function updateCount()
     {
-        $this->count = Auth::user()->cart->cart_quantity;
+        $this->count = Auth::user()->cart?->cart_quantity;
     }
 
     public function render()
