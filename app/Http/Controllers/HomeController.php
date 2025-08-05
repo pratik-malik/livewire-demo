@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Category;
 use App\Models\Order;
 use App\Models\Product;
 use App\Models\User;
@@ -64,5 +65,30 @@ class HomeController extends Controller
                 'error' => $e->getMessage(),
             ], 500);
         }
+    }
+
+    public function getChartData()
+    {
+        $totalProducts = Product::count();
+
+        if ($totalProducts === 0) {
+            return response()->json([]);
+        }
+
+        // Get categories with count of related products
+        $categories = Category::withCount('products')->get();
+
+        // Format response
+        $data = $categories->map(function ($category) use ($totalProducts) {
+            return [
+                'category' => $category->title,
+                'percentage' => round(($category->products_count / $totalProducts) * 100, 1),
+                'count' => $category->products_count,
+                'total' => $totalProducts,
+                'label' => $category->name . " ({$category->products_count}/{$totalProducts})",
+            ];
+        });
+
+        return response()->json($data);
     }
 }
