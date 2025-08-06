@@ -15,6 +15,7 @@
         "laravel/tinker": "^2.9",
         "livewire/livewire": "^3.0",
         "namu/wirechat": "^0.2.10",
+        "spatie/laravel-login-link": "^1.6",
         "spatie/laravel-permission": "^6.10",
         "spatie/livewire-filepond": "^1.5"
     },

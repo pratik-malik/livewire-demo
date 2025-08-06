@@ -12,7 +12,7 @@
             </div>
         @endsession
 
-        <form method="POST" action="{{ route('login') }}">
+        <form method="POST" action="{{ route('login') }}" autocomplete="off">
             @csrf
 
             <div>
@@ -44,5 +44,8 @@
                 </x-button>
             </div>
         </form>
+        <div class="flex items-center justify-end mt-4">
+            <x-login-link email="admin@mail.com" label="Log in as Admin"/>
+        </div>
     </x-authentication-card>
 </x-guest-layout>
