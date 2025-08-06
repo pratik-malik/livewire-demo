@@ -32,7 +32,12 @@ Follow these steps to set up the project:
    php artisan serve
    ```
 
----
+7. **Enable Broadcasting (For chat)**
+
+    ```
+    php artisan install:broadcasting
+    ```
+
 
 ## Admin User Credentials
 
@@ -40,3 +45,34 @@ Follow these steps to set up the project:
 - **Password:** Admin@123
 
 Your application should now be ready to use!
+
+---
+
+# Make the chat working
+
+This chat is a simple yet robust chat package built with the TALL Stack, making it easy to integrate into your Laravel app with just a few commands.
+
+
+- Step 1: Start your Reverb server:
+
+    ```
+    php artisan reverb:start
+    ```
+
+- Step 2: Start Your Queue Worker
+
+    ```
+    php artisan queue:work --queue=messages,default
+    ```
+
+---
+
+# Bonus Tip - Development Server
+
+To start your development server, run:
+
+```
+composer run dev
+```
+
+If you're not running the latest Laravel version, you can run: ```php artisan serve``` && ```npm run dev``` seperately
