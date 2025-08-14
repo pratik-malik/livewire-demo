@@ -20,7 +20,7 @@ class ProductImageFactory extends Factory
     public function definition(): array
     {
         return [
-            'title'      => $this->faker->unique()->numberBetween(1, 10000)
+            'title'      => $this->faker->numberBetween(1, 124) . '.jpg'
         ];
     }
 }

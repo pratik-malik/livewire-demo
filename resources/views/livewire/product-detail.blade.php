@@ -11,7 +11,7 @@
                 <div class="relative h-56 overflow-hidden rounded-lg md:h-96">
                     @foreach ($product->images as $index => $image)
                         <div class="{{ $index === 0 ? 'block' : 'hidden' }} duration-700 ease-in-out" data-carousel-item>
-                            <img src="{{ 'https://picsum.photos/1280/720?random=' . $image->title }}" class="absolute block w-full -translate-x-1/2 -translate-y-1/2 top-1/2 left-1/2" alt="{{ $product->title }}">
+                            <img src="{{ asset('storage/photos/' . $image->title) }}" class="absolute block w-full -translate-x-1/2 -translate-y-1/2 top-1/2 left-1/2" alt="{{ $product->title }}">
                         </div>
                     @endforeach
                 </div>

@@ -28,12 +28,12 @@ class Product extends Model
 
     public function getCoverPhotoAttribute()
     {
-        return !empty($this->cover) ? "https://picsum.photos/1280/720?random=" . $this->cover->title : asset('storage/placeholder/600x400.png');
+        return !empty($this->cover) ? asset('storage/photos/' . $this->cover->title) : asset('storage/placeholder/600x400.png');
     }
 
-    public function cover(): HasOne
+    public function getCoverAttribute()
     {
-        return $this->hasOne(ProductImage::class);
+        return $this->images()->latest()->first();
     }
 
     public function images(): HasMany
