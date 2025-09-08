@@ -84,37 +84,6 @@ Follow these steps to get the project running locally:
 Your application should now be ready to use!
 
 ---
-
-# Enable Chat
-
-This chat is a simple yet robust chat package built with the TALL Stack, making it easy to integrate into your Laravel app with just a few commands.
-
-
-- Step 1: Start your Reverb server:
-
-    ```
-    php artisan reverb:start
-    ```
-
-- Step 2: Start Your Queue Worker
-
-    ```
-    php artisan queue:work --queue=messages,default
-    ```
-
----
-
-# Bonus Tip - Development Server
-
-To start your development server, run:
-
-```
-composer run dev
-```
-
-If you're not running the latest Laravel version, you can run: ```php artisan serve``` && ```npm run dev``` seperately
-
----
 # Contributing
 
-Pull requests are welcome. For major changes, please open an issue first to discuss what you’d like to change.
+Pull requests are welcome. For major changes, please open an issue first to discuss what you’d like to change..
