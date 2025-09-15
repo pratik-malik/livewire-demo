@@ -14,6 +14,9 @@ This project demonstrates:
 ✅ A full **Admin Panel**  
 ✅ A small **E-Commerce Module** (Products, Cart, Checkout flow)  
 
+<img width="1899" height="1079" alt="image" src="https://github.com/user-attachments/assets/b806a42c-9c95-4322-ba2d-780d6bb5d176" />
+
+
 Perfect for exploring how Laravel + Livewire can power modern web apps with minimal effort.  
 
 ---
